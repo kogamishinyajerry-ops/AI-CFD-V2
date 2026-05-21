@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-05-21T07:34:32Z",
+  "generated_at": "2026-05-21T07:44:07Z",
   "repo_root": "/Users/Zhuanz/Desktop/AI-CFD-V2",
   "git": {
-    "branch": null,
-    "head": null,
-    "dirty": false
+    "branch": "main",
+    "head": "b2cacca972a10dcff9a4e162953ead1af5c79384",
+    "dirty": true
   },
   "overall_status": "AMBER",
-  "phase": "Phase 0 \u2014 Project Operating System + Trust Harness Scaffold",
+  "phase": "Phase 1 \u2014 Trust Harness + Three Validated Canonical Cases (M9.2 channel converged)",
   "tasks": {
     "total": 10,
     "by_status": {
@@ -244,23 +244,8 @@
     ]
   },
   "events": {
-    "count": 62,
+    "count": 63,
     "latest": [
-      {
-        "time": "2026-05-21T05:58:09Z",
-        "agent": "test-red-team",
-        "task_id": "PH1-R23-META",
-        "status": "PASS",
-        "summary": "Round-23 combined M8+M9+M10 meta scan: 34 probes, 0 HIGH/0 MED/1 LOW closed in batch (doctor wall_patch fix surfaced by M9)/6 LOW info documented. v0 wedge complete: audit + case library + advisor pillars all real.",
-        "evidence": [
-          "docs/status/red_team_round23_review.md",
-          "docs/project-memory/RISK_REGISTER.md"
-        ],
-        "tests": "PYTHONPATH=src python -m pytest -q",
-        "blockers": [],
-        "decision_required": false,
-        "next_action": null
-      },
       {
         "time": "2026-05-21T06:17:30Z",
         "agent": "openfoam-adapter-engineer",
@@ -327,6 +312,27 @@
           "tests/test_channel_flow.py"
         ],
         "tests": "PYTHONPATH=src python -m pytest tests/test_channel_flow.py -q",
+        "blockers": [],
+        "decision_required": false,
+        "next_action": null
+      },
+      {
+        "time": "2026-05-21T07:40:56Z",
+        "agent": "openfoam-adapter-engineer",
+        "task_id": "M92-ARTIFACTS-LANDED",
+        "status": "PASS",
+        "summary": "M9.2 channel artifacts landed in-repo (governance fix): cfdtrust run+audit+report executed inside cases/channel_flow_rans_sst/; 11 evidence files now under git, validation_status=validated, max_rel_err 2.22% vs MKM 1999 DNS",
+        "evidence": [
+          "cases/channel_flow_rans_sst/artifacts/trust_report.json",
+          "cases/channel_flow_rans_sst/artifacts/residuals.csv",
+          "cases/channel_flow_rans_sst/artifacts/qoi.csv",
+          "cases/channel_flow_rans_sst/artifacts/reference_comparison.csv",
+          "cases/channel_flow_rans_sst/artifacts/geometry_report.json",
+          "cases/channel_flow_rans_sst/artifacts/mesh_report.json",
+          "cases/channel_flow_rans_sst/artifacts/bc_audit.json",
+          "cases/channel_flow_rans_sst/artifacts/solver_gate.json"
+        ],
+        "tests": "PYTHONPATH=src python -c \"import json; d=json.load(open('cases/channel_flow_rans_sst/artifacts/trust_report.json')); assert d['overall_status']=='PASS' and d['validation_status']=='validated'\"",
         "blockers": [],
         "decision_required": false,
         "next_action": null
@@ -412,6 +418,13 @@
       "validation_status": "not_validated"
     },
     {
+      "case_id": "channel_flow_rans_sst",
+      "path": "cases/channel_flow_rans_sst/artifacts/trust_report.json",
+      "overall_status": "PASS",
+      "solver_execution": "real",
+      "validation_status": "validated"
+    },
+    {
       "case_id": "backward_facing_step",
       "path": "cases/backward_facing_step/artifacts/trust_report.json",
       "overall_status": "MOCKED",
@@ -421,15 +434,15 @@
   ],
   "metrics": {
     "schema_version": 1,
-    "generated_at": "2026-05-21T07:34:32Z",
+    "generated_at": "2026-05-21T07:44:07Z",
     "total_tasks": 10,
     "completed_tasks": 10,
     "blocked_tasks": 3,
     "tests_passed": 0,
     "tests_failed": 0,
-    "trust_reports_found": 2,
+    "trust_reports_found": 3,
     "mocked_solver_reports": 2,
-    "real_solver_reports": 0,
+    "real_solver_reports": 1,
     "notes": "Baseline metrics. Populated by tools/cwos_status.py.",
     "phantom_evidence_pass_events": 0
   }

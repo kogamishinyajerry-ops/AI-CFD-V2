@@ -1,7 +1,7 @@
 <!doctype html>
 <html><head><meta charset='utf-8'><title>AI-CFD-V2 Cockpit</title><style>body{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;max-width:920px;margin:24px auto;padding:0 16px;color:#111}pre{white-space:pre-wrap;background:#0b1020;color:#dbe6ff;padding:16px;border-radius:8px;overflow-x:auto;font-size:13px;line-height:1.5}h1{font-size:22px}.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:600;font-size:13px;margin-left:8px}.green{background:#d2f5dd;color:#0a6b2c}.amber{background:#fff1c2;color:#7a5300}.red{background:#ffd6d6;color:#8a0d0d}</style></head><body><h1>AI-CFD-V2 Cockpit<span class='badge amber'>AMBER</span></h1><pre># AI-CFD-V2 — Project Cockpit
 
-&gt; Generated: `2026-05-21T07:34:32Z`  |  Phase: **Phase 0 — Project Operating System + Trust Harness Scaffold**
+&gt; Generated: `2026-05-21T07:43:34Z`  |  Phase: **Phase 1 — Trust Harness + Three Validated Canonical Cases (M9.2 channel converged)**
 &gt; All sections below are derived from repo state. No hand-written narrative lives here.
 
 ## Overall Status: 🟡 AMBER
@@ -16,6 +16,7 @@
 | case_id | overall | solver | validation | path |
 |---|---|---|---|---|
 | `flat_plate_rans_sst` | 🟡 MOCKED | mocked | not_validated | `cases/flat_plate_rans_sst/artifacts/trust_report.json` |
+| `channel_flow_rans_sst` | 🟢 PASS | real | validated | `cases/channel_flow_rans_sst/artifacts/trust_report.json` |
 | `backward_facing_step` | 🟡 MOCKED | mocked | not_validated | `cases/backward_facing_step/artifacts/trust_report.json` |
 
 ## Agent Matrix
@@ -44,11 +45,11 @@
 
 ## Bright Spots
 
+- `M92-ARTIFACTS-LANDED` — openfoam-adapter-engineer — M9.2 channel artifacts landed in-repo (governance fix): cfdtrust run+audit+report executed inside cases/channel_flow_rans_sst/; 11 evidence files now under git, validation_status=validated, max_rel_err 2.22% vs MKM 1999 DNS  _(evidence files: 8)_
 - `PH1-R25-META` — test-red-team — Red Team Round-25 review of M9.2: 0 HIGH/MED/LOW fixes; 3 LOW documented design choices (per-case targets, U-resolution order, source-term floor)  _(evidence files: 2)_
 - `M92-CHANNEL-CONVERGE` — openfoam-adapter-engineer — M9.2: channel converges via cyclic+meanVelocityForce; all 6 gates PASS, validated within 2.22% of NASA MKM 1999 DNS Cf  _(evidence files: 8)_
 - `PH1-R24-META` — test-red-team — Round-24 M9.1 meta scan: 15 probes, 1 HIGH closed in batch (R24-F-01: validation_status could claim validated despite solver FAIL when ref happened to PASS — latent since project start, surfaced by M9.1 channel reference wiring). 2 LOW info documented. Every silent-validation path now closed.  _(evidence files: 3)_
 - `M91-CHANNEL-NASA-REFERENCE` — openfoam-adapter-engineer — M9.1 wires NASA MKM 1999 Re_tau=590 reference for channel (Cf=0.00617 constant in developed region); manifest finalized with wall_patch=bottomWall + sha256 tamper-detection. Live verified: ref_comparison PASS (3.02% Cf delta vs DNS) + solver_execution FAIL → validation_status: not_validated (correctly refuses validation despite ref PASS).  _(evidence files: 5)_
-- `PH1-R23-META` — test-red-team — Round-23 combined M8+M9+M10 meta scan: 34 probes, 0 HIGH/0 MED/1 LOW closed in batch (doctor wall_patch fix surfaced by M9)/6 LOW info documented. v0 wedge complete: audit + case library + advisor pillars all real.  _(evidence files: 2)_
 
 ## Decisions Needed
 
@@ -61,7 +62,7 @@
 - PASS events without evidence: **0** (must be 0)
 - PASS events with phantom evidence (paths do not resolve): **0** (must be 0)
 - mocked solver reports: 2
-- real solver reports:   0
+- real solver reports:   1
 - agents declared: 13
 - open questions: 3 surfaced (top 3)
 

@@ -155,6 +155,45 @@ def latest_status_per_task(events: List[Dict[str, Any]]) -> Dict[str, str]:
     return out
 
 
+# Phase name lookup: derived from latest PASS event task_id prefix.
+# Order: longest prefix first so e.g. "M91" beats "M9".
+_PHASE_PREFIXES = (
+    ("M10",  "Phase 1 — Trust Harness + Three Validated Canonical Cases (M10 template advisor)"),
+    ("M92",  "Phase 1 — Trust Harness + Three Validated Canonical Cases (M9.2 channel converged)"),
+    ("M91",  "Phase 1 — Trust Harness + Three Validated Canonical Cases (M9.1 NASA reference wired)"),
+    ("M9",   "Phase 1 — Trust Harness + Three Validated Canonical Cases (M9 channel scaffolded)"),
+    ("M8",   "Phase 1 — Trust Harness Audit Layer (M8 derived consistency)"),
+    ("M7",   "Phase 1 — Trust Harness Audit Layer (M7 BC value validation)"),
+    ("M6",   "Phase 1 — Trust Harness Audit Layer (M6 real BC contract)"),
+    ("M5",   "Phase 1 — Trust Harness Audit Layer (M5 real geometry contract)"),
+    ("M4",   "Phase 1 — Trust Harness Audit Layer (M4 real mesh contract)"),
+    ("PH1",  "Phase 1 — Trust Harness + Canonical Cases"),
+    ("PH0",  "Phase 0 — Project Operating System + Trust Harness Scaffold"),
+)
+
+
+def derive_phase(events: List[Dict[str, Any]]) -> str:
+    """Derive the cockpit phase label from the latest PASS event.
+
+    Pre-fix the cockpit hard-coded "Phase 0 — ...", so even after M9.2
+    landed and validated the channel against NASA DNS the dashboard
+    still said Phase 0. Now it walks events backwards and picks the
+    first PASS event whose task_id matches a known phase prefix.
+
+    Falls back to Phase 0 only if no PASS events exist at all.
+    """
+    for e in reversed(events or []):
+        if e.get("status") != "PASS":
+            continue
+        tid = (e.get("task_id") or "").upper()
+        if not tid:
+            continue
+        for prefix, label in _PHASE_PREFIXES:
+            if tid.startswith(prefix):
+                return label
+    return "Phase 0 — Project Operating System + Trust Harness Scaffold"
+
+
 def task_summary(
     tasks_yaml: Dict[str, Any] | None,
     events: List[Dict[str, Any]] | None = None,
@@ -249,7 +288,7 @@ def main(
             "dirty": _git("status", "--porcelain") not in (None, ""),
         },
         "overall_status": overall,
-        "phase": "Phase 0 — Project Operating System + Trust Harness Scaffold",
+        "phase": derive_phase(events),
         "tasks": task_sum,
         "events": ev_sum,
         "decisions": (decisions or {}).get("decisions", []),
