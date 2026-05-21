@@ -26,6 +26,16 @@ cases/*/constant/polyMesh/*
 cases/*/0.*/
 cases/*/[1-9]*/
 cases/*/processor*/
+cases/*/postProcessing/
+
+# OpenFOAM 11 writes function-object outputs (yPlus, wallShearStress,
+# uniform/) into the 0/ time-step at run time even though the user-
+# seeded 0/<field> files are tracked. Whitelist user-seeded files and
+# blacklist runtime junk: order matters in .gitignore (later wins).
+cases/*/0/uniform/
+cases/*/0/yPlus
+cases/*/0/wallShearStress
+cases/*/0/phi
 
 # Trust harness runtime outputs.
 # IMPORTANT (DoD #3 + Non-negotiable #5): trust_report.json and the
