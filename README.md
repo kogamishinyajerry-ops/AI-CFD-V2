@@ -1,4 +1,30 @@
-# AI-CFD-V2
+# AI-CFD-V2 — ARCHIVED (merged into cfd-harness-unified)
+
+> **2026-05-21 · MIGRATED + ARCHIVED**: this project has been merged into
+> [`cfd-harness-unified`](https://github.com/kogamishinyajerry-ops/cfd-harness-unified)
+> at path `ui/backend/audit/`. New work should happen there, not here.
+>
+> - Merge branch: `feature/audit-cfdtrust-merge`
+> - Merge tip SHA: `d65ff140a694eb27f11ecc55e96db8640431248c`
+> - Charter DEC: [`DEC-V61-201`](https://github.com/kogamishinyajerry-ops/cfd-harness-unified/blob/feature/audit-cfdtrust-merge/.planning/decisions/2026-05-21_v61_201_aicfdv2_merge_audit_subsystem.md)
+> - Governance review: Codex round 1 CHANGES_REQUIRED → 3 fixup commits → round 2 APPROVE (V133 round-cap=3)
+>
+> This repo is now **read-only / archived**. The 13-agent dev team,
+> the 25-round Red Team review chain, the 6-gate trust contract engine,
+> and all 3 canonical cases (flat_plate / BFS / channel) live in
+> cfd-harness-unified/ui/backend/audit/. The channel case remains
+> validated within 2.22% of NASA MKM 1999 DNS at the merge point.
+>
+> Why the merge: a strategy-director subagent review (2026-05-21) found
+> AI-CFD-V2's North Star ("STAR-CCM+-class AI-native CFD workbench") was
+> the same ambition as cfd-harness-unified. Continued independent
+> maintenance with one maintainer was duplicate effort. The strategically
+> valuable parts merge cleanly; the duplicate workbench ambition is
+> dropped.
+
+---
+
+## What this project WAS (now history)
 
 > AI-native CFD workbench scaffold — currently the **CFD Trust Workbench v0 wedge**, not a full CFD platform.
 
